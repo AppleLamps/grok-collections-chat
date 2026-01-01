@@ -1,0 +1,776 @@
+.shell {
+  display: flex;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(1200px 800px at 10% -25%, rgba(16, 18, 22, 0.12), transparent 60%),
+    radial-gradient(900px 700px at 100% 15%, rgba(180, 83, 9, 0.18), transparent 55%),
+    linear-gradient(140deg, rgba(255, 255, 255, 0.75), rgba(244, 239, 229, 0.95));
+}
+
+.shell::before {
+  content: '';
+  position: absolute;
+  inset: -20% -15% auto;
+  height: 60%;
+  background: radial-gradient(50% 50% at 60% 40%, rgba(180, 83, 9, 0.15), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.shell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(120deg, rgba(16, 18, 22, 0.05) 1px, transparent 1px),
+    linear-gradient(30deg, rgba(16, 18, 22, 0.03) 1px, transparent 1px);
+  background-size: 120px 120px;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+  position: relative;
+  z-index: 1;
+  background: radial-gradient(1000px 520px at 12% -10%, rgba(16, 18, 22, 0.05), transparent 60%),
+    radial-gradient(900px 480px at 90% 0%, rgba(180, 83, 9, 0.1), transparent 55%),
+    var(--app-bg);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--border-soft);
+  background: rgba(255, 250, 242, 0.82);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  padding: 1rem 1.25rem;
+}
+
+.header::after {
+  content: '';
+  display: block;
+  height: 2px;
+  margin-top: 0.85rem;
+  background: linear-gradient(90deg, rgba(16, 18, 22, 0.12), rgba(180, 83, 9, 0.4), rgba(16, 18, 22, 0.08));
+  border-radius: 999px;
+  opacity: 0.6;
+}
+
+@media (max-width: 640px) {
+  .header {
+    padding: 0.875rem 1rem;
+  }
+}
+
+.headerContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(16, 18, 22, 0.18);
+  background: var(--surface);
+  color: var(--app-fg);
+  cursor: pointer;
+  border-radius: 12px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.menuButton:hover {
+  background: rgba(16, 18, 22, 0.06);
+  border-color: rgba(16, 18, 22, 0.32);
+}
+
+.menuButton:focus-visible {
+  outline: 3px solid rgba(180, 83, 9, 0.35);
+  outline-offset: 2px;
+}
+
+.sidebarOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 18, 22, 0.4);
+  z-index: 50;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+@media (max-width: 900px) {
+  .menuButton {
+    display: flex;
+  }
+
+  .sidebarOverlay {
+    display: block;
+  }
+}
+
+.headerRow {
+  max-width: 68rem;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.125rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+@media (max-width: 768px) {
+  .headerRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .headerActions {
+    justify-content: flex-start;
+  }
+}
+
+.secondaryAction,
+.dangerAction,
+.settingsAction,
+.promptAction {
+  border-radius: 9999px;
+  padding: 0.55rem 0.85rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease,
+    box-shadow 0.15s ease;
+  border: 1px solid rgba(16, 18, 22, 0.18);
+  background: var(--surface);
+  color: var(--app-fg);
+}
+
+.dangerAction {
+  border-color: rgba(180, 83, 9, 0.45);
+  color: var(--accent-strong);
+}
+
+.promptAction {
+  border-color: rgba(16, 18, 22, 0.18);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--app-fg);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.promptAction:hover {
+  border-color: rgba(16, 18, 22, 0.65);
+  background: rgba(16, 18, 22, 0.08);
+  color: var(--app-fg);
+}
+
+.settingsAction {
+  border-color: rgba(16, 18, 22, 0.4);
+  background: rgba(16, 18, 22, 0.85);
+  color: #fdfbf7;
+  box-shadow: 0 12px 34px rgba(16, 18, 22, 0.22);
+}
+
+.settingsAction:hover {
+  background: rgba(180, 83, 9, 0.95);
+  border-color: rgba(180, 83, 9, 0.9);
+  color: #fff;
+}
+
+.secondaryAction:hover,
+.dangerAction:hover:not(:disabled) {
+  border-color: rgba(16, 18, 22, 0.9);
+  background: #101216;
+  color: #fdfbf7;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+}
+
+.secondaryAction:focus-visible,
+.dangerAction:focus-visible {
+  outline: 3px solid rgba(180, 83, 9, 0.35);
+  outline-offset: 2px;
+}
+
+.dangerAction:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.title {
+  font-size: 1.7rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--app-fg);
+  font-family: var(--font-display), 'Times New Roman', serif;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .title {
+    font-size: 1.25rem;
+  }
+}
+
+.subtitle {
+  font-size: 0.875rem;
+  color: var(--ink-700);
+  margin: 0.25rem 0 0 0;
+}
+
+@media (max-width: 640px) {
+  .subtitle {
+    font-size: 0.8125rem;
+  }
+}
+
+.messagesContainer {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem 1.25rem 7.25rem 1.25rem;
+  scrollbar-color: rgba(16, 18, 22, 0.2) transparent;
+}
+
+@media (max-width: 640px) {
+  .messagesContainer {
+    padding: 1rem;
+  }
+
+  .emptyState {
+    padding: 2rem 1.25rem;
+    margin-top: 1rem;
+  }
+}
+
+.messages {
+  max-width: 60rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+}
+
+@media (max-width: 640px) {
+  .messages {
+    gap: 0.875rem;
+  }
+}
+
+.emptyState {
+  text-align: center;
+  padding: 2.75rem 2rem;
+  background: var(--surface-strong);
+  border: 1px solid var(--border-soft);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-soft);
+  max-width: 44rem;
+  margin: 1.5rem auto 0;
+}
+
+.emptyIcon {
+  display: inline-block;
+  padding: 1rem;
+  background: rgba(180, 83, 9, 0.12);
+  border-radius: 9999px;
+  margin-bottom: 1rem;
+}
+
+.emptyIcon svg {
+  width: 3rem;
+  height: 3rem;
+  color: var(--accent-strong);
+}
+
+.emptyTitle {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--app-fg);
+  font-family: var(--font-display), 'Times New Roman', serif;
+  margin: 0 0 0.5rem 0;
+}
+
+.emptyText {
+  color: var(--ink-700);
+  margin: 0 0 1.5rem 0;
+}
+
+.headerBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(16, 18, 22, 0.08);
+  color: var(--app-fg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.emptyPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.emptyPill {
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.suggestedPrompts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.promptButton {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid rgba(16, 18, 22, 0.14);
+  border-radius: 0.9rem;
+  color: var(--app-fg);
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.promptButton:hover {
+  background: #101216;
+  border-color: #101216;
+  color: #fdfbf7;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.12);
+}
+
+.promptButton:focus-visible {
+  outline: 3px solid rgba(180, 83, 9, 0.35);
+  outline-offset: 2px;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #6b7280;
+}
+
+.loadingDots {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: #9ca3af;
+  border-radius: 9999px;
+  animation: bounce 1.4s infinite ease-in-out;
+}
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+
+.loadingText {
+  font-size: 0.875rem;
+}
+
+.inputContainer {
+  position: sticky;
+  bottom: 0;
+  padding: 1rem 1.25rem;
+  background: linear-gradient(
+    to top,
+    rgba(244, 239, 229, 0.96) 0%,
+    rgba(244, 239, 229, 0.72) 55%,
+    rgba(244, 239, 229, 0) 100%
+  );
+}
+
+@media (max-width: 640px) {
+  .inputContainer {
+    padding: 0.875rem 1rem;
+  }
+}
+
+.inputWrapper {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.inputHint {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: rgba(16, 18, 22, 0.7);
+}
+
+.settingsBanner {
+  margin: 0 1.25rem 1rem;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(180, 83, 9, 0.25);
+  background: linear-gradient(120deg, rgba(180, 83, 9, 0.1), rgba(244, 239, 229, 0.65));
+  box-shadow: 0 18px 38px rgba(16, 18, 22, 0.08);
+}
+
+.settingsBannerContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.settingsBannerTitle {
+  font-weight: 600;
+  margin: 0;
+  color: var(--app-fg);
+}
+
+.settingsBannerText {
+  margin: 0.35rem 0 0;
+  color: rgba(16, 18, 22, 0.7);
+  font-size: 0.9rem;
+}
+
+.settingsBannerActions {
+  flex-shrink: 0;
+}
+
+.settingsBannerButton {
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: none;
+  background: rgba(16, 18, 22, 0.9);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(16, 18, 22, 0.22);
+}
+
+.settingsBannerButton:hover {
+  background: rgba(180, 83, 9, 0.95);
+}
+
+.settingsModalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 18, 22, 0.6);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 40;
+}
+
+.settingsModal {
+  background: #fffaf2;
+  border-radius: 1.5rem;
+  width: min(560px, 100%);
+  box-shadow: 0 35px 80px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(16, 18, 22, 0.1);
+  padding: 1.75rem;
+  position: relative;
+}
+
+.settingsModalHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.settingsModalLabel {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(16, 18, 22, 0.5);
+  margin: 0;
+}
+
+.settingsModalTitle {
+  margin: 0.15rem 0 0;
+  font-size: 1.55rem;
+  font-family: var(--font-display), 'Times New Roman', serif;
+  color: var(--app-fg);
+}
+
+.settingsModalDescription {
+  margin: 0.35rem 0 0;
+  color: rgba(16, 18, 22, 0.7);
+}
+
+.settingsModalClose {
+  border: none;
+  background: rgba(16, 18, 22, 0.08);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.settingsForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.settingsField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.settingsFieldLabel {
+  font-weight: 600;
+  color: rgba(16, 18, 22, 0.85);
+}
+
+.settingsField input {
+  border-radius: 0.9rem;
+  border: 1px solid rgba(16, 18, 22, 0.18);
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.settingsField input:focus-visible {
+  outline: 3px solid rgba(180, 83, 9, 0.35);
+  outline-offset: 2px;
+}
+
+.settingsModalActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.settingsPrimaryAction,
+.settingsTertiaryAction {
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 0.65rem 1.4rem;
+  font-weight: 600;
+  border: none;
+}
+
+.settingsPrimaryAction {
+  background: rgba(16, 18, 22, 0.9);
+  color: #fff;
+}
+
+.settingsPrimaryAction:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.settingsTertiaryAction {
+  background: rgba(16, 18, 22, 0.07);
+  color: rgba(16, 18, 22, 0.85);
+}
+
+.promptModalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 18, 22, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 50;
+}
+
+.promptModal {
+  background: #fffaf2;
+  border-radius: 1.5rem;
+  width: min(640px, 100%);
+  max-height: min(560px, 90vh);
+  overflow-y: auto;
+  box-shadow: 0 35px 80px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(16, 18, 22, 0.1);
+  padding: 1.75rem;
+}
+
+.promptModalHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.promptModalLabel {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(16, 18, 22, 0.55);
+  margin: 0;
+}
+
+.promptModalTitle {
+  margin: 0.15rem 0 0;
+  font-size: 1.5rem;
+  font-family: var(--font-display), 'Times New Roman', serif;
+  color: var(--app-fg);
+}
+
+.promptModalDescription {
+  margin: 0.35rem 0 0;
+  color: rgba(16, 18, 22, 0.7);
+}
+
+.promptModalClose {
+  border: none;
+  background: rgba(16, 18, 22, 0.08);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.promptForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.promptField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.promptFieldLabel {
+  font-weight: 600;
+  color: rgba(16, 18, 22, 0.85);
+}
+
+.promptTextarea {
+  border-radius: 1rem;
+  border: 1px solid rgba(16, 18, 22, 0.18);
+  padding: 1rem;
+  font-size: 0.95rem;
+  font-family: 'IBM Plex Mono', Menlo, Consolas, monospace;
+  background: rgba(255, 255, 255, 0.92);
+  resize: vertical;
+}
+
+.promptTextarea:focus-visible {
+  outline: 3px solid rgba(180, 83, 9, 0.35);
+  outline-offset: 2px;
+}
+
+.promptActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.promptPrimaryAction,
+.promptSecondaryAction {
+  border-radius: 999px;
+  padding: 0.65rem 1.5rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+
+.promptPrimaryAction {
+  background: rgba(16, 18, 22, 0.9);
+  color: #fff;
+}
+
+.promptSecondaryAction {
+  background: rgba(16, 18, 22, 0.08);
+  color: rgba(16, 18, 22, 0.8);
+}
+
+@media (max-width: 640px) {
+  .settingsBannerContent {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .settingsModal {
+    padding: 1.25rem;
+  }
+
+  .settingsModalHeader {
+    flex-direction: column;
+  }
+
+  .settingsModalTitle {
+    font-size: 1.3rem;
+  }
+
+  .settingsModalActions {
+    flex-direction: column;
+  }
+
+  .settingsModalClose {
+    align-self: flex-end;
+  }
+
+  .promptModal {
+    padding: 1.25rem;
+  }
+
+  .promptModalHeader {
+    flex-direction: column;
+  }
+
+  .promptActions {
+    flex-direction: column;
+  }
+}
+
