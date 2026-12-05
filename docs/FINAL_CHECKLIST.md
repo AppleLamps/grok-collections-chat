@@ -32,7 +32,7 @@
 
 ### Step 1: Install Dependencies
 ```powershell
-cd "c:\Users\lucas\Desktop\grok-epp"
+cd "c:\Users\user\Desktop\grok-epp"
 npm install
 ```
 

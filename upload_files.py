@@ -33,7 +33,7 @@ COLLECTION_ID = "collection_8b792b21-5c87-47c6-901b-0395a6589e33"
 # One or more directories to scan for files.
 # If you want to keep this script CLI-free, edit this list.
 SOURCE_DIRECTORIES = [
-    r"C:\Users\lucas\Desktop\talk-with-files\files\VOL00008",
+    str(Path.home() / 'Desktop/talk-with-files/files/VOL00008'),
 ]
 
 # File extensions to skip (optional - modify as needed)
